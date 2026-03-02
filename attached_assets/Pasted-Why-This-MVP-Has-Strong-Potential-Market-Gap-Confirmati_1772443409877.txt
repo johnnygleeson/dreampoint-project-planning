@@ -1,0 +1,32 @@
+Why This MVP Has Strong Potential (Market Gap Confirmation)
+From the latest landscape (early 2026):
+
+Tools like ChartGen.ai come closest with direct .docx upload → AI parse → Gantt generation (it detects tasks, estimates durations from context, infers some dependencies, suggests resources/allocation). It's free/basic, simple interface, drag-and-drop edit after.
+A few others (e.g., Proggio's Timeline GPT for registered users, or emerging ones like PicDoc.ai) allow file uploads or attachments to AI chats, then convert to timelines/Gantts with some role inference.
+But none deliver the ultra-minimal, instant "drop file on landing page → see interactive Gantt with auto-assigned roles → share/export" experience optimized for small teams without forcing sign-up, prompts, or cleanup. Most still lean on text paste, require accounts for full features, or output static images rather than editable team-ready timelines.
+Small-team users (1–10 people) want zero learning curve: No boards/epics/sprints—just visual timeline + "who does what when" pulled straight from their existing doc language (e.g., "Tech team handles load-in at 8am", "Venue manager approves lighting by Friday").
+
+Your idea wins by being hyper-focused and frictionless—perfect for the "I just need this visualized fast" crowd.
+Suggested MVP Scope (Keep It Lean)
+Core user story: As a small-team ops person, I upload my Word/Google Doc run sheet → get an auto-generated interactive Gantt/timeline where:
+
+Tasks/phases extracted (e.g., headings → main bars, bullets → subtasks).
+Timelines inferred (explicit dates → hard-coded; phrases like "2 hours before doors" or "day before event" → estimated durations + sequencing).
+Roles auto-assigned (scan for names/teams like "sound guy", "catering lead", "volunteers" → map to assignees; allow quick edit if wrong).
+Basic dependencies (e.g., "setup before soundcheck" → arrow link).
+Output: Clean drag-and-drop Gantt view (bars movable, zoomable timeline), shareable link (view-only or collab), export PDF/CSV/image.
+
+MVP must-haves (no more):
+
+Landing page: Big drag-drop zone + "or paste text" fallback + "Generate" button.
+AI backend: Use something like GPT-4o/Claude 3.5/Gemini 1.5 to parse doc → structured JSON (tasks list with name, duration estimate, start/end inference, assignee, dependencies).
+Frontend: Render with lightweight lib like Frappe Gantt, mermaid.js (for simplicity), or Plotly/Ganttify—interactive bars, tooltips showing role/task details.
+No auth for MVP (anonymous sessions, temp links).
+Handle Google Docs: Accept pasted text or exported .docx (or add Google Drive picker later).
+
+Nice-to-haves (post-MVP):
+
+Auto-suggest fixes ("I inferred 'Tech Crew' for lighting—confirm?").
+Venue/event templates (pre-trained on common ops patterns like load-in → show → strike).
+Team invite via email (add assignees manually if not in doc).
+Calendar export (Google/Outlook).
